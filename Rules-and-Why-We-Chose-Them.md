@@ -132,40 +132,68 @@ When using `_.filter` and `_.reject` and shorthands, you might want to use `_.ov
 
 #### `'lodash-fp/prefer-constant': ['warn', { arrowFunctions: false }]`
 
-
+When you want a function that always returns the same primitive value, it can be more concise to use _.constant.
 
 #### `'lodash-fp/prefer-get': 'warn'`
 
+When writing an expression like a && a.b && a.b.c just to make sure the path exists, it is more readable to use the functions _.get, _.set and _.has instead.
+
 #### `'lodash/prop-shorthand': ['error', 'always']`
+
+When using certain method in lodash such as map, it's possible to use the _.property callback shorthand. This rule will enforce whether or not to use shorthand when possible to keep consistency in your code.
 
 #### `'lodash/prefer-reject': 'error'`
 
-#### `'lodash/prefer-lodash-method': 1`
+In some cases, using _.filter with a negative condition could be made shorter or clearer when using _.reject, especially when replacing would allow using a Lodash shorthand. This rule warns in those cases, when negating a property of the first parameter.
 
 #### `'import/no-unresolved': ['error', { commonjs: true }]`
 
+Ensures an imported module can be resolved to a module on the local filesystem, as defined by standard Node require.resolve behavior.
+
 #### `'mocha/no-exclusive-tests': 'error'`
+
+Prevents CI passing when it shouldn't
 
 #### `'mocha/no-pending-tests': 'error'`
 
+We shouldn't write tests unless they have... tests...
+
 #### `'mocha/no-skipped-tests': 'error'`
+
+We shouldn't skip tests.
 
 #### `'mocha/handle-done-callback': 'error'`
 
+If using async tests we should invoke the done callback
+
 #### `'mocha/no-global-tests': 'error'`
+
+We should use the describe block since we can.
 
 #### `'mocha/no-return-and-callback': 'error'`
 
-#### `'mocha/valid-suite-description': 'error'`
+It can be confusing to have both methods used in a test or hook, and from Mocha v3 on, causes the test to fail in order to force developers to remove this source of confusion.
 
 #### `'mocha/no-sibling-hooks': 'error'`
 
+It is possible to declare a hook multiple times inside the same test suite, but it can be confusing. It is better to have one hook handle the whole of the setup or teardown logic of the test suite.
+
 #### `'mocha/no-identical-title': 'error'`
+
+We shouldn't have multiple tests with the same title.
 
 #### `'jest/no-disabled-tests': 'error'`
 
+We shouldn't disable tests when checking in code.
+
 #### `'jest/no-focused-tests': 'error'`
+
+We shouldn't isolate tests in our code.
 
 #### `'jest/no-identical-title': 'error'`
 
+See above for Mocha.
+
 #### `'jest/valid-expect': 'error'`
+
+We shouldn't use non-standard expect methods in Jest.
